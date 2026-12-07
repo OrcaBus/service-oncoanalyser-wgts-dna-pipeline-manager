@@ -2,12 +2,14 @@ allowBuilds:
   '@parcel/watcher': true
   unrs-resolver: true
 minimumReleaseAgeExclude:
+  - minimatch@11.0.10
   - js-yaml@4.1.2
   - brace-expansion@1.1.16 || 1.1.17 || 1.1.18
   - '@orcabus/platform-cdk-constructs@1.9.3'
 overrides:
-  glob@>=9.0.0 <=14.0.1: ^14.0.2
-  minimatch@>=7.0.0 <11.0.1: ^11.0.1
+  cross-spawn@>=7.0.0 <7.1.1: ^7.1.1
+  glob@>=9.0.0 <14.0.6: ^14.0.6
+  minimatch@>=7.0.0 <11.0.10: ^11.0.10
   brace-expansion@>=2.0.0 <2.1.5: ^2.1.5
   brace-expansion@>=2.0.0 <2.1.6: ^2.1.6
   brace-expansion@>=2.0.0 <2.1.7: ^2.1.7
