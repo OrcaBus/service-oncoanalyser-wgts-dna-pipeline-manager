@@ -42,8 +42,6 @@ export type WorkflowVersionType = '2.0.0' | '2.1.0' | '2.2.0' | '2.3.0';
 /* Set genomes */
 export type GenomeType = 'GRCh38_umccr' | 'GRCh38_hmf';
 
-export type NotInBuiltInHmfReferenceGenomesType = Exclude<GenomeType, 'GRCh38_hmf'>;
-
 export interface Genome {
   fasta: string;
   fai: string;
