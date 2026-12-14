@@ -1130,18 +1130,8 @@
           }
         },
         {
-          "StartAt": "Using non-hmf reference genome",
+          "StartAt": "Get genome parameter",
           "States": {
-            "Using non-hmf reference genome": {
-              "Type": "Choice",
-              "Choices": [
-                {
-                  "Next": "Get genome parameter",
-                  "Condition": "{% ( ( $inputs.genome ~> $match(/_hmf$/) ) ? true : false ) ~> $not %}"
-                }
-              ],
-              "Default": "Refdata placeholder"
-            },
             "Get genome parameter": {
               "Type": "Task",
               "Arguments": {
@@ -1161,11 +1151,6 @@
               "Output": {
                 "genomes": "{% {\n  $inputs.genome: $parse($states.result.Parameter.Value)\n} %}"
               }
-            },
-            "Refdata placeholder": {
-              "Type": "Pass",
-              "End": true,
-              "Output": {}
             }
           }
         }
