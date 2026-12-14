@@ -59,7 +59,7 @@ export const WORKFLOW_VERSION_TO_DEFAULT_HMF_REFERENCE_PATHS_MAP: Record<
 export const GENOMES_MAP: Record<GenomeType, Genome> = {
   GRCh38_hmf: {
     fasta:
-      's3://reference-data-503977275616-ap-southeast-2/refdata/genomes/GRCh38_hmf/GRCh38_full_analysis_set_plus_decoy_hla.fa',
+      's3://reference-data-503977275616-ap-southeast-2/refdata/genomes/GRCh38_hmf/GRCh38_masked_exclusions_alts_hlas.fasta',
     fai: 's3://reference-data-503977275616-ap-southeast-2/refdata/genomes/GRCh38_hmf/GRCh38_masked_exclusions_alts_hlas.fasta.fai',
     dict: 's3://reference-data-503977275616-ap-southeast-2/refdata/genomes/GRCh38_hmf/samtools_index/1.16/GRCh38_masked_exclusions_alts_hlas.fasta.dict',
     img: 's3://reference-data-503977275616-ap-southeast-2/refdata/genomes/GRCh38_hmf/bwa_index_image/0.7.17-r1188/GRCh38_masked_exclusions_alts_hlas.fasta.img',
