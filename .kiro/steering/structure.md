@@ -24,7 +24,9 @@ app/
 │   └── complete-data-draft/
 │       ├── 2025.08.05/
 │       │   └── complete-data-draft-schema.json
-│       └── 2026.04.16/
+│       ├── 2026.04.16/
+│       │   └── complete-data-draft-schema.json
+│       └── 2026.12.14/
 │           └── complete-data-draft-schema.json
 ├── lambdas/                    # Python Lambda functions
 │   ├── collect_ora_outputs_py/

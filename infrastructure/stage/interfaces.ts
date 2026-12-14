@@ -34,7 +34,7 @@ export interface StatelessApplicationStackConfig {
 }
 
 /* Set payload versions */
-export type PayloadVersionType = '2025.08.05' | '2026.04.16';
+export type PayloadVersionType = '2025.08.05' | '2026.04.16' | '2026.12.14';
 
 /* Set workflow versions */
 export type WorkflowVersionType = '2.0.0' | '2.1.0' | '2.2.0' | '2.3.0';
@@ -52,4 +52,4 @@ export interface Genome {
   starIndex: string;
 }
 
-export const payloadVersionList: PayloadVersionType[] = ['2025.08.05', '2026.04.16'];
+export const payloadVersionList: PayloadVersionType[] = ['2025.08.05', '2026.04.16', '2026.12.14'];
