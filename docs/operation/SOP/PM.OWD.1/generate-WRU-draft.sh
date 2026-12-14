@@ -17,6 +17,7 @@ COMMENT=""  # Use -c or --comment to set a comment to be added to the payload
 SAVE_DRAFT_PAYLOAD=""
 INPUT_DATA_FILE=""
 FROM_FASTQ_TAG="false"
+GENOME_TYPE=""  # One of GRCh38_umccr or GRCh38_hmf
 
 # Workflow constants
 WORKFLOW_NAME="oncoanalyser-wgts-dna"
@@ -64,6 +65,7 @@ generate-WRU-draft.sh (library_id)...
                       [--code-version <code_version>]
                       [--input-data <input_data_path>]
                       [--from-fastq]
+                      [--genome-type <genome_type>]
 
 Description:
 Run this script to generate a draft WorkflowRunUpdate event for the specified library IDs.
@@ -112,6 +114,10 @@ Keyword arguments:
                                                            This might be used to explicitly set input files
                                                            See input data note for more information.
   --from-fastq                                  (Optional) Adds the tag 'fromFastq' if set.
+  --genome-type=<genome_type>                   (Optional) Set the reference genome inputs, one of:
+                                                  - GRCh38_umccr: genomeVersion=38, genomeType=alt, genome=GRCh38_umccr
+                                                  - GRCh38_hmf:   genomeVersion=38, genomeType=no_alt, genome=GRCh38_hmf
+                                                These are written to payload.data.inputs and take precedence over --input-data.
 
 Environment:
   PORTAL_TOKEN: (Required) Your personal portal token from https://portal.${hostname}/
@@ -516,6 +522,15 @@ while [[ $# -gt 0 ]]; do
       FROM_FASTQ_TAG="true"
       shift
       ;;
+    # Genome type
+    --genome-type)
+      GENOME_TYPE="$2"
+      shift 2
+      ;;
+    --genome-type=*)
+      GENOME_TYPE="${1#*=}"
+      shift
+      ;;
     # Positional arguments (library IDs)
     *)
       LIBRARY_ID_ARRAY+=("$1")
@@ -524,6 +539,12 @@ while [[ $# -gt 0 ]]; do
   esac
 done
 
+# Check genome type is valid
+if [[ -n "${GENOME_TYPE}" && "${GENOME_TYPE}" != "GRCh38_umccr" && "${GENOME_TYPE}" != "GRCh38_hmf" ]]; then
+  echo_stderr "Error: --genome-type must be one of 'GRCh38_umccr' or 'GRCh38_hmf', got '${GENOME_TYPE}'. Exiting."
+  print_usage
+  exit 1
+fi
 # Check required environment variables
 if [[ -z "${PORTAL_TOKEN:-}" ]]; then
   echo_stderr "Error: PORTAL_TOKEN environment variable is not set. Exiting."
@@ -707,6 +728,7 @@ lambda_payload="$( \
     --argjson engineParameters "${engine_parameters}" \
     --argjson inputData "${input_data_json_str}" \
     --argjson fromFastq "${FROM_FASTQ_TAG}" \
+    --arg genomeType "${GENOME_TYPE}" \
     '
       {
         "status": "DRAFT",
@@ -739,6 +761,21 @@ lambda_payload="$( \
         else
           .["payload"]["data"] = $inputData
         end
+      end |
+      # If we have the genome type parameter set
+      if $genomeType != "" then
+        # Initialise payload / data / inputs if not set
+        .["payload"]["version"] = $payloadVersion |
+        .["payload"]["data"] //= {} |
+        .["payload"]["data"]["inputs"] //= {} |
+        # Set the genome inputs (overrides any values from --input-data)
+        .["payload"]["data"]["inputs"] += (
+          if $genomeType == "GRCh38_hmf" then
+            { "genomeVersion": "38", "genomeType": "no_alt", "genome": "GRCh38_hmf" }
+          else
+            { "genomeVersion": "38", "genomeType": "alt", "genome": "GRCh38_umccr" }
+          end
+        )
       end |
       # If we have the fromFastq parameter set
       if $fromFastq then
