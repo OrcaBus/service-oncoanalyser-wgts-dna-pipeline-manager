@@ -1,5 +1,5 @@
 {
-  "app": "pnpx ts-node bin/deploy.ts",
+  "app": "pnpm exec ts-node bin/deploy.ts",
   "watch": {
     "include": ["**"],
     "exclude": [
